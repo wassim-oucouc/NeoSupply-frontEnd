@@ -1,0 +1,51 @@
+.order-create-container {
+    @apply max-w-7xl mx-auto;
+}
+
+.product-card {
+    @apply bg-white rounded-xl shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md hover:border-primary-300;
+}
+
+.sku-badge {
+    @apply px-2 py-1 bg-slate-100 text-slate-500 text-[10px] font-bold rounded uppercase tracking-wider;
+}
+
+.price-tag {
+    @apply text-lg font-bold text-primary-600;
+}
+
+.btn-add-cart {
+    @apply flex items-center justify-center px-4 py-2 bg-slate-50 text-slate-700 font-bold rounded-lg border border-slate-200 transition-all hover:bg-primary-600 hover:text-white hover:border-primary-600;
+}
+
+.search-input-modern {
+    @apply bg-white border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all;
+}
+
+.select-modern {
+    @apply bg-white border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-primary-500 transition-all;
+}
+
+.qty-btn {
+    @apply w-8 h-8 flex items-center justify-center bg-slate-100 text-slate-600 font-bold rounded-md hover:bg-primary-100 hover:text-primary-700 transition-colors;
+}
+
+.btn-remove-item {
+    @apply text-slate-300 hover:text-red-500 transition-colors;
+}
+
+.btn-primary-modern {
+    @apply bg-primary-600 text-white font-bold rounded-xl transition-all hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-primary-200;
+}
+
+.btn-icon-back {
+    @apply w-10 h-10 flex items-center justify-center rounded-full bg-white border border-slate-200 text-slate-500 hover:bg-slate-50 transition-all;
+}
+
+.spinner-large {
+    @apply w-12 h-12 border-4 border-slate-200 border-t-primary-600 rounded-full animate-spin;
+}
+
+.spinner-small {
+    @apply w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin;
+}

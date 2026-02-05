@@ -1,0 +1,110 @@
+<div class="p-6">
+    <div class="max-w-2xl mx-auto">
+        <div class="mb-6 flex items-center justify-between">
+            <h1 class="text-2xl font-bold text-slate-800">{{ isEditMode ? 'Modifier Client' : 'Nouveau Client' }}</h1>
+            <a routerLink="/admin/clients" class="text-slate-500 hover:text-slate-700 font-medium">
+                &larr; Retour
+            </a>
+        </div>
+
+        <!-- Error Message -->
+        <div *ngIf="errorMessage" class="mb-4 p-4 bg-red-50 border border-red-200 rounded-xl">
+            <p class="text-sm text-red-600">{{ errorMessage }}</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <form [formGroup]="clientForm" (ngSubmit)="onSubmit()" class="space-y-6">
+
+                <!-- Prenom & Nom -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="prenom" class="block text-sm font-medium text-slate-700 mb-1">Prénom <span
+                                class="text-red-500">*</span></label>
+                        <input type="text" id="prenom" formControlName="prenom"
+                            class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                            [ngClass]="{'border-red-500 focus:ring-red-200': prenom?.invalid && prenom?.touched}">
+                        <p *ngIf="prenom?.invalid && prenom?.touched" class="mt-1 text-xs text-red-500">
+                            <span *ngIf="prenom?.errors?.['required']">Le prénom est requis.</span>
+                            <span *ngIf="prenom?.errors?.['minlength']">Minimum 2 caractères requis.</span>
+                        </p>
+                    </div>
+
+                    <div>
+                        <label for="nom" class="block text-sm font-medium text-slate-700 mb-1">Nom <span
+                                class="text-red-500">*</span></label>
+                        <input type="text" id="nom" formControlName="nom"
+                            class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                            [ngClass]="{'border-red-500 focus:ring-red-200': nom?.invalid && nom?.touched}">
+                        <p *ngIf="nom?.invalid && nom?.touched" class="mt-1 text-xs text-red-500">
+                            <span *ngIf="nom?.errors?.['required']">Le nom est requis.</span>
+                            <span *ngIf="nom?.errors?.['minlength']">Minimum 2 caractères requis.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email <span
+                            class="text-red-500">*</span></label>
+                    <input type="email" id="email" formControlName="email"
+                        class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                        [ngClass]="{'border-red-500 focus:ring-red-200': email?.invalid && email?.touched}">
+                    <p *ngIf="email?.invalid && email?.touched" class="mt-1 text-xs text-red-500">
+                        <span *ngIf="email?.errors?.['required']">L'email est requis.</span>
+                        <span *ngIf="email?.errors?.['email']">Format d'email invalide.</span>
+                    </p>
+                </div>
+
+                <!-- Phone Number -->
+                <div>
+                    <label for="phoneNumber" class="block text-sm font-medium text-slate-700 mb-1">Téléphone <span
+                            class="text-red-500">*</span></label>
+                    <input type="text" id="phoneNumber" formControlName="phoneNumber"
+                        class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                        [ngClass]="{'border-red-500 focus:ring-red-200': phoneNumber?.invalid && phoneNumber?.touched}">
+                    <p *ngIf="phoneNumber?.invalid && phoneNumber?.touched" class="mt-1 text-xs text-red-500">
+                        <span *ngIf="phoneNumber?.errors?.['required']">Le téléphone est requis.</span>
+                        <span *ngIf="phoneNumber?.errors?.['pattern']">Format invalide (10-15 chiffres requis).</span>
+                    </p>
+                </div>
+
+                <!-- Password (only show in create mode or if user wants to change it) -->
+                <div>
+                    <label for="password" class="block text-sm font-medium text-slate-700 mb-1">
+                        Mot de passe
+                        <span *ngIf="!isEditMode" class="text-red-500">*</span>
+                        <span *ngIf="isEditMode" class="text-slate-500 text-xs">(laisser vide pour ne pas
+                            modifier)</span>
+                    </label>
+                    <input type="password" id="password" formControlName="password"
+                        class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                        [ngClass]="{'border-red-500 focus:ring-red-200': password?.invalid && password?.touched}">
+                    <p *ngIf="password?.invalid && password?.touched" class="mt-1 text-xs text-red-500">
+                        <span *ngIf="password?.errors?.['required']">Le mot de passe est requis.</span>
+                        <span *ngIf="password?.errors?.['minlength']">Minimum 6 caractères requis.</span>
+                    </p>
+                </div>
+
+                <!-- Active -->
+                <div class="flex items-center">
+                    <input type="checkbox" id="active" formControlName="active"
+                        class="w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-2 focus:ring-blue-500">
+                    <label for="active" class="ml-2 text-sm font-medium text-slate-700">Compte actif</label>
+                </div>
+
+                <!-- Submit -->
+                <div class="flex items-center justify-end space-x-4 pt-4 border-t border-slate-100">
+                    <a routerLink="/admin/clients"
+                        class="px-6 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-medium hover:bg-slate-50 transition-colors">
+                        Annuler
+                    </a>
+                    <button type="submit" [disabled]="loading"
+                        class="px-6 py-2.5 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                        {{ loading ? 'Enregistrement...' : (isEditMode ? 'Enregistrer' : 'Créer') }}
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

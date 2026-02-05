@@ -1,0 +1,199 @@
+<div class="p-6 lg:p-10 fade-in space-y-8">
+    <!-- Header with Back Link -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+            <a routerLink="/client/orders"
+                class="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 font-black text-xs uppercase tracking-widest mb-4 group transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-4 w-4 transform group-hover:-translate-x-1 transition-transform" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Retour aux commandes
+            </a>
+            <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight">Détails <span class="text-primary-600">#{{
+                    order?.id }}</span></h1>
+            <p class="text-slate-500 font-medium mt-1">Consultez l'état et le contenu de votre expédition.</p>
+        </div>
+
+        <div *ngIf="order && !loading" class="flex items-center gap-3">
+            <span class="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest shadow-sm border"
+                [ngClass]="getStatusBadgeClass(order.status)">
+                {{ getStatusLabel(order.status) }}
+            </span>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="flex flex-col justify-center items-center py-24 space-y-4">
+        <div class="spinner w-12 h-12 border-4"></div>
+        <p class="text-slate-500 font-bold animate-pulse">Extraction des données de la commande...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="card border-red-100 bg-red-50/50 backdrop-blur-sm">
+        <div class="card-body flex items-center gap-4">
+            <div class="p-3 bg-red-100 text-red-600 rounded-2xl">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            <p class="text-red-700 font-bold text-lg">{{ error }}</p>
+        </div>
+    </div>
+
+    <div *ngIf="order && !loading" class="space-y-8 slide-up">
+        <!-- Quick Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="card p-6 bg-white flex items-center gap-5">
+                <div class="p-4 bg-slate-50 rounded-2xl text-slate-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-0.5">Entrepôt</p>
+                    <p class="text-lg font-black text-slate-900 truncate leading-none capitalize">{{
+                        order.warehouseDtoResponse?.name || order.warehouseName }}</p>
+                </div>
+            </div>
+
+            <div class="card p-6 bg-white flex items-center gap-5">
+                <div class="p-4 bg-slate-50 rounded-2xl text-slate-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-0.5">Date Création</p>
+                    <p class="text-lg font-black text-slate-900 leading-none">{{ order.createdAt | date: 'dd/MM/yyyy
+                        HH:mm' }}</p>
+                </div>
+            </div>
+
+            <div class="card p-6 bg-white flex items-center gap-5">
+                <div class="p-4 bg-slate-50 rounded-2xl text-slate-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-0.5">Valeur Totale</p>
+                    <p class="text-lg font-black text-primary-600 leading-none">{{ getOrderTotal() | number: '1.2-2' }}
+                        €</p>
+                </div>
+            </div>
+
+            <div class="card p-6 bg-white flex items-center gap-5">
+                <div class="p-4 bg-slate-50 rounded-2xl text-slate-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-0.5">Transporteur</p>
+                    <p class="text-lg font-black text-slate-900 leading-none truncate">{{ order.carrierName || 'En
+                        attente' }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Content Selection -->
+        <div class="card shadow-xl border-none ring-1 ring-slate-100">
+            <div
+                class="card-header bg-slate-50/50 backdrop-blur-md flex flex-wrap items-center justify-between gap-4 p-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-2 h-8 bg-primary-600 rounded-full"></div>
+                    <h2 class="text-xl font-extrabold text-slate-900 uppercase tracking-tight">Articles Commandés</h2>
+                </div>
+
+                <button *ngIf="canCancel()" (click)="confirmCancel()"
+                    class="btn btn-outline-danger px-6 rounded-xl hover:scale-105 active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                    Annuler cette commande
+                </button>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50/50 border-b border-slate-100">
+                            <tr>
+                                <th class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                    Description Produit</th>
+                                <th
+                                    class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">
+                                    Quantité</th>
+                                <th
+                                    class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">
+                                    Prix Unitaire</th>
+                                <th
+                                    class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">
+                                    Total HT</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-50 bg-white">
+                            <tr *ngFor="let line of (order.salesOrderLineDtoResponses || order.salesOrderLineDTOS)"
+                                class="hover:bg-slate-50/50 transition-colors">
+                                <td class="px-8 py-6">
+                                    <div class="flex flex-col">
+                                        <span class="text-slate-900 font-bold uppercase tracking-tight text-base">{{
+                                            line.productDtoResponse?.name || ('Produit #' + line.productId) }}</span>
+                                        <span
+                                            class="text-[10px] font-black text-slate-400 mt-1 uppercase tracking-widest">SKU:
+                                            {{ line.productDtoResponse?.sku }}</span>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-6 text-center">
+                                    <span
+                                        class="inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-black bg-primary-50 text-primary-700">
+                                        {{ line.quantity }}
+                                    </span>
+                                </td>
+                                <td class="px-8 py-6 text-right text-slate-600 font-bold">{{ line.price | number:
+                                    '1.2-2' }} €</td>
+                                <td class="px-8 py-6 text-right">
+                                    <span class="text-primary-600 font-black text-lg tracking-tight">{{
+                                        getLineTotal(line) | number: '1.2-2' }} €</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot class="bg-slate-900 border-t border-slate-800">
+                            <tr>
+                                <td colspan="3"
+                                    class="px-8 py-6 text-right font-bold text-slate-400 uppercase tracking-widest text-xs">
+                                    Montant total de la commande</td>
+                                <td class="px-8 py-6 text-right">
+                                    <span class="text-2xl font-black text-white tracking-tighter">{{ getOrderTotal() |
+                                        number: '1.2-2' }} €</span>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cancel Confirmation Dialog -->
+<app-confirm-dialog [isOpen]="showCancelConfirm" title="Confirmation d'annulation"
+    [message]="'Attention ! Vous êtes sur le point d\'annuler la commande #' + (order?.id || '') + '. Cette opération est irréversible. Souhaitez-vous continuer ?'"
+    confirmText="Confirmer l'annulation" cancelText="Conserver la commande" type="danger" (confirmed)="cancelOrder()"
+    (cancelled)="closeCancelConfirm()">
+</app-confirm-dialog>

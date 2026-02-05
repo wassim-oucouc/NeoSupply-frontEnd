@@ -1,0 +1,35 @@
+<div class="modal-overlay" *ngIf="isOpen" (click)="onBackdropClick($event)" [@fadeIn]>
+    <div class="modal-container" [@slideIn] (click)="$event.stopPropagation()">
+        <!-- Header -->
+        <div class="modal-header">
+            <div class="modal-title-wrapper">
+                <div class="modal-icon" [ngClass]="iconClass">
+                    <ng-content select="[modal-icon]"></ng-content>
+                </div>
+                <div>
+                    <h2 class="modal-title">{{ title }}</h2>
+                    <p class="modal-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+                </div>
+            </div>
+            <button class="modal-close-btn" (click)="close()" aria-label="Fermer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Body -->
+        <div class="modal-body">
+            <ng-content></ng-content>
+        </div>
+
+        <!-- Footer -->
+        <div class="modal-footer" *ngIf="showFooter">
+            <ng-content select="[modal-footer]"></ng-content>
+            <button *ngIf="!hasCustomFooter" class="btn btn-secondary" (click)="close()">
+                Fermer
+            </button>
+        </div>
+    </div>
+</div>

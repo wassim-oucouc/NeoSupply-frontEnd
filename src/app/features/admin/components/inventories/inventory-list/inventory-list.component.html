@@ -1,0 +1,319 @@
+<div class="inventories-container">
+    <!-- Header Section -->
+    <div class="page-header">
+        <div class="header-content">
+            <div class="header-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="page-title">Gestion des Inventaires</h1>
+                <p class="page-subtitle">Suivez les stocks par produit et entrepôt</p>
+            </div>
+        </div>
+        <a routerLink="/admin/inventories/add" class="btn-add">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                    d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                    clip-rule="evenodd" />
+            </svg>
+            Nouvel Inventaire
+        </a>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="filters-section">
+        <div class="search-wrapper">
+            <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()"
+                placeholder="Rechercher par produit, SKU ou entrepôt..." class="search-input">
+        </div>
+
+        <div class="filters-row">
+            <div class="filter-group">
+                <label class="filter-label">Produit</label>
+                <select [(ngModel)]="selectedProductId" (ngModelChange)="onFilterChange()" class="filter-select">
+                    <option [ngValue]="null">Tous les produits</option>
+                    <option *ngFor="let product of products" [ngValue]="product.id">{{ product.name }}</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Entrepôt</label>
+                <select [(ngModel)]="selectedWarehouseId" (ngModelChange)="onFilterChange()" class="filter-select">
+                    <option [ngValue]="null">Tous les entrepôts</option>
+                    <option *ngFor="let warehouse of warehouses" [ngValue]="warehouse.id">{{ warehouse.name }}</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Fournisseur</label>
+                <select [(ngModel)]="selectedSupplierId" (ngModelChange)="onFilterChange()" class="filter-select">
+                    <option [ngValue]="null">Tous les fournisseurs</option>
+                    <option *ngFor="let supplier of suppliers" [ngValue]="supplier.id">{{ supplier.name }}</option>
+                </select>
+            </div>
+
+            <button class="btn-clear-filters" (click)="clearFilters()"
+                *ngIf="searchTerm || selectedProductId || selectedWarehouseId || selectedSupplierId">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+                Effacer
+            </button>
+        </div>
+
+        <div class="results-count" *ngIf="!loading">
+            <span class="count-badge">{{ filteredInventories.length }}</span> inventaire(s)
+        </div>
+    </div>
+
+    <!-- Table Container -->
+    <div class="table-card">
+        <!-- Loading Skeleton -->
+        <div *ngIf="loading" class="skeleton-container">
+            <div class="skeleton-row" *ngFor="let i of [1,2,3,4,5]">
+                <div class="skeleton skeleton-cell-lg"></div>
+                <div class="skeleton skeleton-cell-md"></div>
+                <div class="skeleton skeleton-cell-sm"></div>
+                <div class="skeleton skeleton-cell-sm"></div>
+                <div class="skeleton skeleton-cell-actions"></div>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-responsive" *ngIf="!loading">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Entrepôt</th>
+                        <th>En Stock</th>
+                        <th>Réservé</th>
+                        <th>Disponible</th>
+                        <th>Statut</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let inventory of filteredInventories" class="table-row">
+                        <td>
+                            <div class="product-info">
+                                <div class="product-avatar">
+                                    {{ (inventory.productName || 'P').charAt(0).toUpperCase() }}
+                                </div>
+                                <div>
+                                    <div class="product-name">{{ inventory.productDtoResponse?.name ||
+                                        inventory.productName || 'Produit inconnu' }}</div>
+                                    <div class="product-sku">{{ inventory.productDtoResponse?.sku ||
+                                        inventory.productSku || '-' }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="warehouse-info">
+                                <span class="warehouse-name">{{ inventory.warehouseDtoResponse?.name ||
+                                    inventory.warehouseName || 'Entrepôt #' +
+                                    (inventory.warehouseDtoResponse?.id || inventory.warehouseId || 'Inconnu') }}</span>
+                                <span class="warehouse-code"
+                                    *ngIf="inventory.warehouseDtoResponse?.code || inventory.warehouseCode">{{
+                                    inventory.warehouseDtoResponse?.code || inventory.warehouseCode }}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="quantity on-hand">{{ inventory.quantityOnHand }}</span>
+                        </td>
+                        <td>
+                            <span class="quantity reserved">{{ inventory.quantityReserved }}</span>
+                        </td>
+                        <td>
+                            <span class="quantity available">{{ getAvailableQuantity(inventory) }}</span>
+                        </td>
+                        <td>
+                            <span class="status-badge" [ngClass]="getStockStatus(inventory)">
+                                <span class="status-dot"></span>
+                                {{ getStockLabel(inventory) }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="actions-cell">
+                                <button class="action-btn view" (click)="viewInventory(inventory)"
+                                    title="Voir les détails">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                    </svg>
+                                </button>
+                                <button class="action-btn transform" (click)="openTransformModal(inventory)"
+                                    title="Transformer quantité" [disabled]="inventory.quantityReserved <= 0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                    </svg>
+                                </button>
+                                <a [routerLink]="['/admin/inventories/edit', inventory.id]" class="action-btn edit"
+                                    title="Modifier">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                    </svg>
+                                </a>
+                                <button class="action-btn delete" (click)="confirmDelete(inventory)" title="Supprimer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Empty State -->
+            <div class="empty-state" *ngIf="filteredInventories.length === 0">
+                <div class="empty-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                    </svg>
+                </div>
+                <h3 class="empty-title">Aucun inventaire trouvé</h3>
+                <p class="empty-message">{{ searchTerm || selectedProductId || selectedWarehouseId || selectedSupplierId
+                    ? 'Aucun inventaire ne correspond à vos filtres.'
+                    : 'Commencez par ajouter votre premier inventaire.' }}</p>
+                <a *ngIf="!searchTerm && !selectedProductId && !selectedWarehouseId && !selectedSupplierId"
+                    routerLink="/admin/inventories/add" class="btn-add-empty">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    Nouvel Inventaire
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- View Inventory Modal -->
+<app-modal [isOpen]="showViewModal" [title]="'Détails de l\'inventaire'" subtitle="Informations complètes"
+    iconClass="primary" (closed)="closeViewModal()">
+    <div modal-icon>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+        </svg>
+    </div>
+
+    <div class="modal-details" *ngIf="selectedInventory">
+        <div class="detail-row">
+            <span class="detail-label">Produit</span>
+            <span class="detail-value">{{ selectedInventory.productDtoResponse?.name || selectedInventory.productName ||
+                'Produit inconnu' }}</span>
+        </div>
+        <div class="detail-row" *ngIf="selectedInventory.productDtoResponse?.sku || selectedInventory.productSku">
+            <span class="detail-label">SKU</span>
+            <span class="detail-value">{{ selectedInventory.productDtoResponse?.sku || selectedInventory.productSku
+                }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Entrepôt</span>
+            <span class="detail-value">{{ selectedInventory.warehouseDtoResponse?.name ||
+                selectedInventory.warehouseName || 'Entrepôt #' +
+                (selectedInventory.warehouseDtoResponse?.id || selectedInventory.warehouseId || 'Inconnu') }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Quantité en stock</span>
+            <span class="detail-value quantity-value">{{ selectedInventory.quantityOnHand }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Quantité réservée</span>
+            <span class="detail-value quantity-value reserved">{{ selectedInventory.quantityReserved }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Quantité disponible</span>
+            <span class="detail-value quantity-value available">{{ getAvailableQuantity(selectedInventory) }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Statut</span>
+            <span class="status-badge" [ngClass]="getStockStatus(selectedInventory)">
+                <span class="status-dot"></span>
+                {{ getStockLabel(selectedInventory) }}
+            </span>
+        </div>
+    </div>
+
+    <div modal-footer>
+        <a [routerLink]="['/admin/inventories/edit', selectedInventory?.id]" class="btn btn-primary"
+            (click)="closeViewModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            Modifier
+        </a>
+        <button class="btn btn-secondary" (click)="closeViewModal()">Fermer</button>
+    </div>
+</app-modal>
+
+<!-- Transform Quantity Modal -->
+<app-modal [isOpen]="showTransformModal" title="Transformer la quantité"
+    subtitle="Convertir la quantité réservée en disponible" iconClass="warning" (closed)="closeTransformModal()">
+    <div modal-icon>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+    </div>
+
+    <div class="transform-form" *ngIf="transformInventory">
+        <div class="transform-info">
+            <p><strong>Produit:</strong> {{ transformInventory.productDtoResponse?.name ||
+                transformInventory.productName }}</p>
+            <p><strong>Entrepôt:</strong> {{ transformInventory.warehouseDtoResponse?.name ||
+                transformInventory.warehouseName }}</p>
+            <p><strong>Réservé actuel:</strong> {{ transformInventory.quantityReserved }}</p>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Quantité à transformer</label>
+            <input type="number" [(ngModel)]="transformAmount" min="1" [max]="transformInventory.quantityReserved"
+                class="form-input" placeholder="Entrez la quantité">
+            <p class="form-hint">Maximum: {{ transformInventory.quantityReserved }}</p>
+        </div>
+    </div>
+
+    <div modal-footer>
+        <button class="btn btn-primary" (click)="confirmTransform()" [disabled]="transformAmount <= 0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            Confirmer
+        </button>
+        <button class="btn btn-secondary" (click)="closeTransformModal()">Annuler</button>
+    </div>
+</app-modal>
+
+<!-- Delete Confirmation Dialog -->
+<app-confirm-dialog [isOpen]="showDeleteConfirm" title="Supprimer l'inventaire ?"
+    [message]="'Êtes-vous sûr de vouloir supprimer cet inventaire ? Cette action est irréversible.'"
+    confirmText="Supprimer" cancelText="Annuler" type="danger" (confirmed)="deleteInventory()"
+    (cancelled)="cancelDelete()">
+</app-confirm-dialog>

@@ -1,0 +1,101 @@
+<!-- sales-order-card.component.html -->
+<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition-all duration-200 group">
+
+  <!-- Header with Status Badge -->
+  <div class="p-5 border-b border-slate-100">
+    <div class="flex items-start justify-between mb-3">
+      <div class="flex-1">
+        <h3 class="font-bold text-slate-900 group-hover:text-blue-600 transition-colors text-lg">
+          {{ orderNumber }}
+        </h3>
+        <p class="text-sm text-slate-500 mt-1">{{ orderDate }}</p>
+      </div>
+
+      <!-- Status Badge -->
+      <span class="px-3 py-1 text-xs font-semibold rounded-full"
+            [ngClass]="{
+              'bg-emerald-50 text-emerald-700': status === 'completed',
+              'bg-blue-50 text-blue-700': status === 'processing',
+              'bg-orange-50 text-orange-700': status === 'pending',
+              'bg-red-50 text-red-700': status === 'cancelled'
+            }">
+        {{ statusLabel }}
+      </span>
+    </div>
+
+    <!-- Customer Info -->
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
+        {{ customerInitial }}
+      </div>
+      <div>
+        <p class="font-medium text-slate-900">{{ customerName }}</p>
+        <p class="text-xs text-slate-500">{{ customerLocation }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Details -->
+  <div class="p-5 space-y-4">
+
+    <!-- Products Summary -->
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center">
+        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+        </svg>
+      </div>
+      <div class="flex-1">
+        <p class="text-sm text-slate-600">Total produits</p>
+        <p class="font-semibold text-slate-900">{{ totalProducts }} articles</p>
+      </div>
+    </div>
+
+    <!-- Warehouse Info -->
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center">
+        <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/>
+        </svg>
+      </div>
+      <div class="flex-1">
+        <p class="text-sm text-slate-600">Entrepôt</p>
+        <p class="font-semibold text-slate-900">{{ warehouseName }}</p>
+      </div>
+    </div>
+
+    <!-- Total Amount -->
+    <div class="pt-4 border-t border-slate-100">
+      <div class="flex items-center justify-between">
+        <p class="text-sm font-medium text-slate-600">Montant total</p>
+        <p class="text-2xl font-bold text-blue-600">{{ totalAmount }} DH</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Actions Footer -->
+  <div class="p-5 bg-slate-50 border-t border-slate-100">
+    <div class="flex items-center space-x-2">
+      <button class="flex-1 px-4 py-2.5 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-all text-sm flex items-center justify-center space-x-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+        </svg>
+        <span>Voir détails</span>
+      </button>
+
+      <button class="px-4 py-2.5 border-2 border-slate-200 bg-white rounded-xl hover:bg-slate-50 transition-all">
+        <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+</div>

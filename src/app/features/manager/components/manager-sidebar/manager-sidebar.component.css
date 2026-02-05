@@ -1,0 +1,9 @@
+.active-link {
+    background-color: var(--color-primary-600) !important;
+    color: white !important;
+    box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4);
+}
+
+.active-link svg {
+    color: white !important;
+}

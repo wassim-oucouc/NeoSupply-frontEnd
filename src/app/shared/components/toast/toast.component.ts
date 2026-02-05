@@ -1,0 +1,48 @@
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { animate, style, transition, trigger } from '@angular/animations';
+import { ToastService, Toast } from './toast.service';
+import { Subscription } from 'rxjs';
+
+@Component({
+    selector: 'app-toast',
+    standalone: true,
+    imports: [CommonModule],
+    templateUrl: './toast.component.html',
+    styleUrl: './toast.component.css',
+    animations: [
+        trigger('slideIn', [
+            transition(':enter', [
+                style({ opacity: 0, transform: 'translateX(100%)' }),
+                animate('300ms ease-out', style({ opacity: 1, transform: 'translateX(0)' }))
+            ]),
+            transition(':leave', [
+                animate('200ms ease-in', style({ opacity: 0, transform: 'translateX(100%)' }))
+            ])
+        ])
+    ]
+})
+export class ToastComponent implements OnInit, OnDestroy {
+    toasts: Toast[] = [];
+    private subscription!: Subscription;
+
+    constructor(private toastService: ToastService) { }
+
+    ngOnInit() {
+        this.subscription = this.toastService.toasts$.subscribe(toasts => {
+            this.toasts = toasts;
+        });
+    }
+
+    ngOnDestroy() {
+        this.subscription?.unsubscribe();
+    }
+
+    removeToast(id: number) {
+        this.toastService.remove(id);
+    }
+
+    trackByToast(index: number, toast: Toast): number {
+        return toast.id;
+    }
+}

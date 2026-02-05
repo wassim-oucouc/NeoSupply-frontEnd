@@ -1,0 +1,181 @@
+<!-- admin-sidebar.component.html -->
+<aside class="w-64 bg-white border-r border-slate-200 h-screen fixed top-0 left-0 flex flex-col overflow-y-auto z-40">
+
+  <!-- Logo Section -->
+  <div class="p-6 border-b border-slate-200">
+    <div class="flex items-center space-x-3 group cursor-pointer">
+      <div
+        class="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/30 group-hover:shadow-xl group-hover:shadow-blue-500/40 transition-all duration-300">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-xl font-bold text-slate-900 tracking-tight">NeoSupply</h1>
+        <p class="text-xs text-slate-500 font-medium">Admin Panel</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Menu -->
+  <nav class="flex-1 p-4 space-y-2">
+
+    <!-- Dashboard -->
+    <a routerLink="/admin/dashboard"
+      routerLinkActive="bg-gradient-to-r from-blue-50 to-purple-50 text-blue-600 border-blue-200"
+      class="flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 transition-all duration-200 group border-2 border-transparent">
+      <div
+        class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-blue-100 flex items-center justify-center transition-all duration-200">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+      </div>
+      <span class="font-semibold">Dashboard</span>
+    </a>
+
+    <!-- Warehouse Managers -->
+    <a routerLink="/admin/managers"
+      routerLinkActive="bg-gradient-to-r from-blue-50 to-purple-50 text-blue-600 border-blue-200"
+      class="flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 transition-all duration-200 group border-2 border-transparent">
+      <div
+        class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-purple-100 flex items-center justify-center transition-all duration-200">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+      </div>
+      <span class="font-semibold">Managers</span>
+    </a>
+
+    <!-- Products -->
+    <a routerLink="/admin/products"
+      routerLinkActive="bg-gradient-to-r from-blue-50 to-purple-50 text-blue-600 border-blue-200"
+      class="flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 transition-all duration-200 group border-2 border-transparent">
+      <div
+        class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-all duration-200">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+        </svg>
+      </div>
+      <span class="font-semibold">Produits</span>
+    </a>
+
+    <!-- Inventories -->
+    <a routerLink="/admin/inventories"
+      routerLinkActive="bg-gradient-to-r from-blue-50 to-purple-50 text-blue-600 border-blue-200"
+      class="flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 transition-all duration-200 group border-2 border-transparent">
+      <div
+        class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-teal-100 flex items-center justify-center transition-all duration-200">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+        </svg>
+      </div>
+      <span class="font-semibold">Inventaires</span>
+    </a>
+
+    <!-- <a routerLink="/admin/orders" ... > ... </a> -->
+
+    <!-- Sales Orders -->
+    <a routerLink="/admin/sales-orders"
+      routerLinkActive="bg-gradient-to-r from-blue-50 to-purple-50 text-blue-600 border-blue-200"
+      class="flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 transition-all duration-200 group border-2 border-transparent">
+      <div
+        class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-blue-100 flex items-center justify-center transition-all duration-200">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+      </div>
+      <span class="font-semibold">Ventes</span>
+    </a>
+
+    <!-- Purchase Orders -->
+    <a routerLink="/admin/purchase-orders"
+      routerLinkActive="bg-gradient-to-r from-blue-50 to-purple-50 text-blue-600 border-blue-200"
+      class="flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 transition-all duration-200 group border-2 border-transparent">
+      <div
+        class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-all duration-200">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+      </div>
+      <span class="font-semibold">Achats</span>
+    </a>
+
+
+    <!-- Suppliers -->
+    <a routerLink="/admin/suppliers"
+      routerLinkActive="bg-gradient-to-r from-blue-50 to-purple-50 text-blue-600 border-blue-200"
+      class="flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 transition-all duration-200 group border-2 border-transparent">
+      <div
+        class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-orange-100 flex items-center justify-center transition-all duration-200">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+        </svg>
+      </div>
+      <span class="font-semibold">Fournisseurs</span>
+    </a>
+
+    <!-- Warehouses -->
+    <a routerLink="/admin/warehouses"
+      routerLinkActive="bg-gradient-to-r from-blue-50 to-purple-50 text-blue-600 border-blue-200"
+      class="flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 transition-all duration-200 group border-2 border-transparent">
+      <div
+        class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-green-100 flex items-center justify-center transition-all duration-200">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+        </svg>
+      </div>
+      <span class="font-semibold">Entrepôts</span>
+    </a>
+
+    <!-- Carriers -->
+    <a routerLink="/admin/carriers"
+      routerLinkActive="bg-gradient-to-r from-blue-50 to-purple-50 text-blue-600 border-blue-200"
+      class="flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 transition-all duration-200 group border-2 border-transparent">
+      <div
+        class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-indigo-100 flex items-center justify-center transition-all duration-200">
+        <svg class="w-5 h-5 font-bold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h8a1 1 0 001-1z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M13 8h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-6V8z" />
+          <circle cx="6.5" cy="16.5" r="1.5" stroke="currentColor" stroke-width="2" />
+          <circle cx="16.5" cy="16.5" r="1.5" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </div>
+      <span class="font-semibold">Transporteurs</span>
+    </a>
+
+    <!-- Reports Section (Hidden) -->
+    <!-- <div class="pt-4"> ... </div> -->
+
+  </nav>
+
+  <!-- User Profile Footer -->
+  <div class="p-4 border-t border-slate-200 bg-slate-50">
+    <div class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white cursor-pointer transition-all group">
+      <div
+        class="w-11 h-11 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-blue-500/30">
+        A
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="font-bold text-slate-900 text-sm truncate">Admin User</p>
+        <p class="text-xs text-slate-500 truncate"></p>
+      </div>
+      <svg class="w-5 h-5 text-slate-400 group-hover:text-slate-600 transition-colors" fill="none" stroke="currentColor"
+        viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+      </svg>
+    </div>
+  </div>
+
+
+</aside>

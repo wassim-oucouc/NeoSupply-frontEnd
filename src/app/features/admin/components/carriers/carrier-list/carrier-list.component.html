@@ -1,0 +1,157 @@
+<div class="carriers-container">
+    <!-- Header -->
+    <div class="page-header">
+        <div class="header-content">
+            <div class="header-icon">
+                <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="page-title">Transporteurs</h1>
+                <p class="page-subtitle">Gérez les transporteurs</p>
+            </div>
+        </div>
+        <button (click)="openCreateModal()" class="btn-add">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                    d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                    clip-rule="evenodd" />
+            </svg>
+            Nouveau Transporteur
+        </button>
+    </div>
+
+    <!-- Search -->
+    <div class="filters-section">
+        <div class="search-wrapper">
+            <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()"
+                placeholder="Rechercher un transporteur..." class="search-input">
+        </div>
+        <div class="results-count" *ngIf="!loading">
+            <span class="count-badge">{{ filteredCarriers.length }}</span> transporteur(s)
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-card">
+        <div *ngIf="loading" class="loading-container">
+            <div class="spinner"></div>
+            <p>Chargement des transporteurs...</p>
+        </div>
+
+        <div class="table-responsive" *ngIf="!loading">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Statut</th>
+                        <th>Expéditions</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let carrier of filteredCarriers" class="table-row">
+                        <td>
+                            <span class="font-semibold text-slate-900">{{ carrier.name }}</span>
+                        </td>
+                        <td>
+                            <span class="status-badge"
+                                [ngClass]="carrier.active ? 'status-approved' : 'status-cancelled'">
+                                {{ carrier.active ? 'Actif' : 'Inactif' }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="text-slate-600">{{ carrier.shipmentDTOList?.length || 0 }}</span>
+                        </td>
+                        <td>
+                            <div class="actions-cell">
+                                <button class="action-btn edit" (click)="openEditModal(carrier)" title="Modifier">
+                                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                    </svg>
+                                </button>
+                                <button class="action-btn" [ngClass]="carrier.active ? 'warning' : 'success'"
+                                    (click)="toggleActive(carrier)" [title]="carrier.active ? 'Désactiver' : 'Activer'">
+                                    <svg *ngIf="carrier.active" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+                                    </svg>
+                                    <svg *ngIf="!carrier.active" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </button>
+                                <button class="action-btn delete" (click)="confirmDelete(carrier)" title="Supprimer">
+                                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="empty-state" *ngIf="filteredCarriers.length === 0">
+                <div class="empty-icon">
+                    <svg class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+                    </svg>
+                </div>
+                <h3 class="empty-title">Aucun transporteur trouvé</h3>
+                <p class="empty-message">Aucun transporteur pour le moment.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create/Edit Modal -->
+<app-modal [isOpen]="showFormModal" [title]="editingCarrier ? 'Modifier le transporteur' : 'Nouveau transporteur'"
+    subtitle="Remplissez les informations" iconClass="primary" (closed)="closeFormModal()">
+    <div modal-icon>
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+        </svg>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label">Nom *</label>
+        <input type="text" [(ngModel)]="carrierForm.name" class="form-input" placeholder="Nom du transporteur">
+    </div>
+
+    <div class="form-group">
+        <label class="flex items-center space-x-2 cursor-pointer">
+            <input type="checkbox" [(ngModel)]="carrierForm.active" class="form-checkbox">
+            <span class="text-sm font-medium text-slate-700">Actif</span>
+        </label>
+    </div>
+
+    <div modal-footer>
+        <button class="btn btn-primary" (click)="saveCarrier()">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            {{ editingCarrier ? 'Modifier' : 'Créer' }}
+        </button>
+        <button class="btn btn-secondary" (click)="closeFormModal()">Annuler</button>
+    </div>
+</app-modal>
+
+<!-- Delete Confirmation -->
+<app-confirm-dialog [isOpen]="showDeleteConfirm" title="Supprimer le transporteur ?"
+    [message]="'Êtes-vous sûr de vouloir supprimer ' + (carrierToDelete?.name || '') + ' ? Cette action est irréversible.'"
+    confirmText="Supprimer" cancelText="Annuler" type="danger" (confirmed)="deleteCarrier()"
+    (cancelled)="cancelDelete()">
+</app-confirm-dialog>

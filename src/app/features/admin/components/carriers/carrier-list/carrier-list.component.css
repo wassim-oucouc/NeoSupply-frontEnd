@@ -1,0 +1,13 @@
+@import '../../../admin/pages/dashboard-products/dashboard-products.component.css';
+
+.carriers-container {
+    @apply max-w-7xl mx-auto;
+}
+
+.action-btn.success {
+    @apply text-green-600 hover:bg-green-50;
+}
+
+.action-btn.warning {
+    @apply text-amber-600 hover:bg-amber-50;
+}

@@ -1,0 +1,275 @@
+<div class="space-y-8 fade-in">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+            <h1
+                class="text-3xl font-extrabold text-slate-900 tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-indigo-600">
+                Logistique & <span class="text-slate-900">Expéditions</span>
+            </h1>
+            <p class="text-slate-500 font-medium">Finalisez les sorties d'entrepôt et assignez les transporteurs.</p>
+        </div>
+    </div>
+
+    <div class="card overflow-hidden slide-up border-none shadow-2xl bg-white/70 backdrop-blur-xl">
+        <div class="card-header bg-white/50 border-b border-slate-100 p-6 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-1.5 h-6 bg-indigo-600 rounded-full shadow-lg shadow-indigo-500/30"></div>
+                <h2 class="text-xl font-bold text-slate-900">Expéditions à planifier</h2>
+            </div>
+            <div class="px-4 py-1.5 bg-indigo-50 rounded-full border border-indigo-100">
+                <span class="text-[10px] font-black text-indigo-600 uppercase tracking-widest">{{ orders.length }} En
+                    attente</span>
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+            <!-- Loading Grid -->
+            <div *ngIf="loading" class="p-20 flex flex-col items-center justify-center space-y-4">
+                <div class="w-12 h-12 border-4 border-primary-100 border-t-primary-600 rounded-full animate-spin"></div>
+                <p class="text-slate-400 font-bold animate-pulse">Chargement logistique...</p>
+            </div>
+
+            <div class="overflow-x-auto" *ngIf="!loading">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50/50">
+                        <tr>
+                            <th
+                                class="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-100">
+                                Order Ref</th>
+                            <th
+                                class="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-100">
+                                Destinataire</th>
+                            <th
+                                class="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-100">
+                                Entrepôt</th>
+                            <th
+                                class="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-100 text-center">
+                                Items</th>
+                            <th
+                                class="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-100">
+                                Statut</th>
+                            <th
+                                class="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-100 text-right">
+                                Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100/50">
+                        <tr *ngFor="let order of orders" class="group hover:bg-white/50 transition-all duration-300">
+                            <td class="px-8 py-6">
+                                <span
+                                    class="font-black text-slate-900 group-hover:text-primary-600 transition-colors">#{{
+                                    order.id }}</span>
+                            </td>
+                            <td class="px-8 py-6">
+                                <div class="flex flex-col">
+                                    <span class="text-sm font-bold text-slate-800">{{ order.clientName }}</span>
+                                    <span class="text-[10px] text-slate-400 font-medium uppercase">{{ order.clientEmail
+                                        }}</span>
+                                </div>
+                            </td>
+                            <td class="px-8 py-6">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-2 h-2 rounded-full bg-indigo-400"></div>
+                                    <span class="text-xs font-bold text-slate-500">{{ order.warehouseName }}</span>
+                                </div>
+                            </td>
+                            <td class="px-8 py-6 text-center">
+                                <span class="px-3 py-1 bg-slate-100 rounded-xl text-[10px] font-black text-slate-600">
+                                    {{ order.salesOrderLineDtoResponses?.length || 0 }} SKU
+                                </span>
+                            </td>
+                            <td class="px-8 py-6">
+                                <span
+                                    class="px-3 py-1 bg-emerald-50 text-emerald-600 rounded-xl text-[10px] font-black uppercase tracking-widest border border-emerald-100">
+                                    Pret à expédier
+                                </span>
+                            </td>
+                            <td class="px-8 py-6 text-right">
+                                <div class="flex items-center justify-end gap-2">
+                                    <button (click)="openDetailsModal(order)"
+                                        class="p-2.5 bg-slate-100 text-slate-500 rounded-xl hover:bg-slate-900 hover:text-white transition-all shadow-sm"
+                                        title="Voir détails">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                            viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                        </svg>
+                                    </button>
+                                    <button (click)="openShipModal(order)"
+                                        class="px-5 py-2.5 bg-indigo-600 text-white text-[10px] font-black uppercase tracking-widest rounded-xl shadow-lg shadow-indigo-500/30 hover:scale-105 active:scale-95 transition-all">
+                                        Expédier
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- No Results -->
+                <div *ngIf="orders.length === 0" class="p-20 text-center space-y-4">
+                    <div
+                        class="w-16 h-16 bg-slate-50 rounded-3xl flex items-center justify-center mx-auto text-slate-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <p class="text-slate-400 font-bold uppercase text-xs tracking-widest">Aucune expédition en attente
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Shipment Modal (Carrier Selection) -->
+<div *ngIf="showShipModal && selectedOrder"
+    class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xl fade-in">
+    <div class="card w-full max-w-md shadow-2xl slide-up my-auto bg-white/95 border-none">
+        <div class="p-8 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="text-2xl font-black text-slate-900 tracking-tight">Expédier la Commande <span
+                    class="text-indigo-600">#{{ selectedOrder.id }}</span></h3>
+            <button (click)="showShipModal = false"
+                class="text-slate-400 hover:text-slate-600 w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <div class="p-8 space-y-6">
+            <div class="p-6 bg-indigo-50 rounded-3xl border border-indigo-100">
+                <p class="text-xs font-bold text-indigo-700 leading-relaxed">
+                    Veuillez choisir le transporteur qui prendra en charge ce colis. Cette action marquera la commande
+                    comme expédiée.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <label class="text-[10px] font-black uppercase text-slate-500 tracking-widest px-1">Choisir un
+                    Transporteur</label>
+                <div class="relative">
+                    <select [(ngModel)]="selectedCarrierId"
+                        class="w-full px-6 py-4 bg-slate-100 border-2 border-transparent rounded-2xl focus:ring-0 focus:border-indigo-500 transition-all font-black text-slate-900 appearance-none cursor-pointer">
+                        <option [ngValue]="null" disabled>Sélectionner...</option>
+                        <option *ngFor="let carrier of carriers" [ngValue]="carrier.id">{{ carrier.name }}</option>
+                    </select>
+                    <div class="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="p-8 bg-slate-50/50 flex gap-4">
+            <button (click)="showShipModal = false"
+                class="flex-1 px-6 py-4 bg-white border-2 border-slate-100 rounded-2xl text-slate-500 font-bold hover:bg-slate-100 transition-all">Annuler</button>
+            <button (click)="confirmShipment()" [disabled]="!selectedCarrierId"
+                class="flex-[2] px-6 py-4 bg-indigo-600 text-white font-black rounded-2xl shadow-xl shadow-indigo-500/30 hover:scale-[1.02] disabled:opacity-50 disabled:hover:scale-100 transition-all">
+                Démarrer l'expédition
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Details Modal -->
+<div *ngIf="showDetailsModal && selectedOrder"
+    class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xl fade-in overflow-y-auto">
+    <div class="card w-full max-w-4xl shadow-2xl slide-up my-auto bg-white/95 backdrop-blur-md">
+        <!-- Modal Header -->
+        <div class="p-8 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white/80 z-10">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-black text-slate-900 tracking-tight">Inspection Expédition <span
+                            class="text-indigo-600">#{{ selectedOrder.id }}</span></h3>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest pt-1">
+                        Programmée le {{ selectedOrder.createdAt | date:'dd MMMM yyyy HH:mm' }}
+                    </p>
+                </div>
+            </div>
+            <button (click)="showDetailsModal = false"
+                class="text-slate-400 hover:text-slate-600 w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="p-8 space-y-8 max-h-[70vh] overflow-y-auto">
+            <!-- Order Info summary -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100 space-y-1">
+                    <p class="text-[10px] font-black uppercase text-slate-400 tracking-widest">Destinataire Final</p>
+                    <p class="text-sm font-black text-slate-900">{{ selectedOrder.clientName }}</p>
+                    <p class="text-xs font-medium text-slate-500">{{ selectedOrder.clientEmail }}</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100 space-y-1">
+                    <p class="text-[10px] font-black uppercase text-slate-400 tracking-widest">Origine Logistique</p>
+                    <p class="text-sm font-black text-slate-900">{{ selectedOrder.warehouseName }}</p>
+                    <p class="text-xs font-bold text-indigo-600 tracking-widest uppercase">{{
+                        selectedOrder.warehouseCode }}</p>
+                </div>
+            </div>
+
+            <!-- Items Table -->
+            <div class="space-y-4">
+                <h4 class="text-xs font-black uppercase text-slate-400 tracking-widest px-1">Inventaire Colis</h4>
+                <div class="overflow-hidden border border-slate-100 rounded-3xl bg-white shadow-sm">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50 border-b border-slate-100">
+                            <tr>
+                                <th class="px-6 py-4 text-[10px] font-black uppercase text-slate-500 tracking-widest">
+                                    Description</th>
+                                <th
+                                    class="px-6 py-4 text-[10px] font-black uppercase text-slate-500 tracking-widest text-center">
+                                    SKU</th>
+                                <th
+                                    class="px-6 py-4 text-[10px] font-black uppercase text-slate-500 tracking-widest text-center">
+                                    Qté</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr *ngFor="let line of selectedOrder.salesOrderLineDtoResponses || selectedOrder.salesOrderLineDTOS"
+                                class="hover:bg-slate-50/50 transition-colors">
+                                <td class="px-6 py-4 text-sm font-bold text-slate-900">
+                                    {{ line.productDtoResponse?.name || line.productName }}
+                                </td>
+                                <td class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase text-center">
+                                    {{ line.productDtoResponse?.sku || line.productSku }}
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="px-3 py-1 bg-indigo-50 rounded-lg text-xs font-black text-indigo-600">
+                                        {{ line.quantity }}
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8 bg-slate-50/50 border-t border-slate-100 flex gap-4">
+            <button (click)="showDetailsModal = false"
+                class="flex-1 px-8 py-4 bg-white border-2 border-slate-100 rounded-2xl text-slate-600 font-bold hover:bg-slate-100 transition-all shadow-sm">
+                Fermer
+            </button>
+            <button (click)="showDetailsModal = false; openShipModal(selectedOrder)"
+                class="flex-[2] px-8 py-4 bg-indigo-600 text-white font-black rounded-2xl shadow-xl shadow-indigo-500/30 hover:scale-[1.02] transition-all">
+                Démarrer l'expédition maintenant
+            </button>
+        </div>
+    </div>
+</div>

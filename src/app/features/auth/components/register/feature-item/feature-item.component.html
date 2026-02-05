@@ -1,0 +1,13 @@
+<div class="flex items-start space-x-4 p-4 rounded-xl hover:bg-slate-50 transition-all duration-200">
+  <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm"
+       [ngClass]="'bg-' + color + '-500/10'">
+    <svg class="w-6 h-6" [ngClass]="'text-' + color + '-600'"
+         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <!-- Votre SVG path ici -->
+    </svg>
+  </div>
+  <div>
+    <h3 class="font-semibold text-slate-900 mb-1">{{ title }}</h3>
+    <p class="text-sm text-slate-600">{{ description }}</p>
+  </div>
+</div>

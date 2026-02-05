@@ -1,0 +1,225 @@
+<div class="warehouses-container">
+    <!-- Header Section -->
+    <div class="page-header">
+        <div class="header-content">
+            <div class="header-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="page-title">Gestion des Entrepôts</h1>
+                <p class="page-subtitle">Gérez vos sites de stockage</p>
+            </div>
+        </div>
+        <a routerLink="/admin/warehouses/add" class="btn-add">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                    d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                    clip-rule="evenodd" />
+            </svg>
+            Nouvel Entrepôt
+        </a>
+    </div>
+
+    <!-- Search & Filters -->
+    <div class="search-section">
+        <div class="search-wrapper">
+            <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="filterWarehouses()"
+                placeholder="Rechercher par code, nom ou emplacement..." class="search-input">
+        </div>
+        <div class="results-count" *ngIf="!loading">
+            <span class="count-badge">{{ filteredWarehouses.length }}</span> entrepôt(s)
+        </div>
+    </div>
+
+    <!-- Table Container -->
+    <div class="table-card">
+        <!-- Loading Skeleton -->
+        <div *ngIf="loading" class="skeleton-container">
+            <div class="skeleton-row" *ngFor="let i of [1,2,3,4,5]">
+                <div class="skeleton skeleton-cell-sm"></div>
+                <div class="skeleton skeleton-cell-lg"></div>
+                <div class="skeleton skeleton-cell-md"></div>
+                <div class="skeleton skeleton-cell-actions"></div>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-responsive" *ngIf="!loading">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Nom</th>
+                        <th>Emplacement</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let warehouse of filteredWarehouses" class="table-row">
+                        <td>
+                            <span class="code-badge">{{ warehouse.code }}</span>
+                        </td>
+                        <td>
+                            <div class="warehouse-info">
+                                <div class="warehouse-avatar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+                                    </svg>
+                                </div>
+                                <span class="warehouse-name">{{ warehouse.name }}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="location-cell">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <span>{{ warehouse.location }}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="actions-cell">
+                                <button class="action-btn view" (click)="viewWarehouse(warehouse)"
+                                    title="Voir les détails">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                    </svg>
+                                </button>
+                                <a [routerLink]="['/admin/warehouses/edit', warehouse.id]" class="action-btn edit"
+                                    title="Modifier">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                    </svg>
+                                </a>
+                                <button class="action-btn delete" (click)="confirmDelete(warehouse)" title="Supprimer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Empty State -->
+            <div class="empty-state" *ngIf="filteredWarehouses.length === 0">
+                <div class="empty-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+                    </svg>
+                </div>
+                <h3 class="empty-title">Aucun entrepôt trouvé</h3>
+                <p class="empty-message">{{ searchTerm ? 'Aucun entrepôt ne correspond à votre recherche.' : 'Commencez
+                    par créer votre premier entrepôt.' }}</p>
+                <a *ngIf="!searchTerm" routerLink="/admin/warehouses/add" class="btn-add-empty">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    Nouvel Entrepôt
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- View Warehouse Modal -->
+<app-modal [isOpen]="showViewModal" [title]="selectedWarehouse?.name || 'Détails de l\'entrepôt'"
+    subtitle="Informations complètes" iconClass="success" (closed)="closeViewModal()">
+    <div modal-icon>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+        </svg>
+    </div>
+
+    <div class="modal-details" *ngIf="selectedWarehouse">
+        <div class="detail-card">
+            <div class="detail-icon code">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
+                </svg>
+            </div>
+            <div class="detail-content">
+                <span class="detail-label">Code</span>
+                <span class="detail-value code">{{ selectedWarehouse.code }}</span>
+            </div>
+        </div>
+        <div class="detail-card">
+            <div class="detail-icon name">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+                </svg>
+            </div>
+            <div class="detail-content">
+                <span class="detail-label">Nom</span>
+                <span class="detail-value">{{ selectedWarehouse.name }}</span>
+            </div>
+        </div>
+        <div class="detail-card">
+            <div class="detail-icon location">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            </div>
+            <div class="detail-content">
+                <span class="detail-label">Emplacement</span>
+                <span class="detail-value">{{ selectedWarehouse.location }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div modal-footer>
+        <a [routerLink]="['/admin/warehouses/edit', selectedWarehouse?.id]" class="btn btn-primary"
+            (click)="closeViewModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            Modifier
+        </a>
+        <button class="btn btn-secondary" (click)="closeViewModal()">Fermer</button>
+    </div>
+</app-modal>
+
+<!-- Delete Confirmation Dialog -->
+<app-confirm-dialog [isOpen]="showDeleteConfirm" title="Supprimer l'entrepôt ?"
+    [message]="'Êtes-vous sûr de vouloir supprimer l\'entrepôt \'' + (warehouseToDelete?.name || '') + '\' ? Cette action est irréversible.'"
+    confirmText="Supprimer" cancelText="Annuler" type="danger" (confirmed)="deleteWarehouse()"
+    (cancelled)="cancelDelete()">
+</app-confirm-dialog>

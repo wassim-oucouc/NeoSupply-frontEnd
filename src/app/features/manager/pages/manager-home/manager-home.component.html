@@ -1,0 +1,215 @@
+<div class="space-y-10 fade-in">
+    <!-- Sophisticated Welcome Section -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+            <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight">Vue d'ensemble <span
+                    class="text-primary-600 tracking-tighter">Entrepôt</span></h1>
+            <p class="text-slate-500 font-medium mt-1">Gérez vos flux logistiques et supervisez vos partenaires
+                stratégiques.</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="px-4 py-2 bg-slate-900 rounded-2xl flex items-center gap-3 shadow-xl">
+                <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                <span class="text-xs font-black text-white uppercase tracking-widest">Système Opérationnel</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Luxury KPI Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Pending Orders Card -->
+        <div class="stat-card group hover:scale-[1.02] transition-transform duration-500">
+            <div class="flex justify-between items-start mb-6">
+                <div class="stat-icon primary shadow-xl shadow-primary-500/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <span
+                    class="text-[10px] font-black text-primary-500 bg-primary-50 px-2 py-1 rounded-lg uppercase tracking-widest">Urgent</span>
+            </div>
+            <p class="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">Commandes à valider</p>
+            <h3 class="text-4xl font-black text-slate-900 leading-none">{{ stats.pendingOrders }}</h3>
+            <div class="mt-4 pt-4 border-t border-slate-50 flex items-center text-xs text-slate-500">
+                <span class="text-emerald-500 font-bold">+2</span> &nbsp;depuis ce matin
+            </div>
+        </div>
+
+        <!-- Carriers Card -->
+        <div class="stat-card group hover:scale-[1.02] transition-transform duration-500">
+            <div class="flex justify-between items-start mb-6">
+                <div class="stat-icon success shadow-xl shadow-emerald-500/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h8a1 1 0 001-1z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 8h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-6V8z" />
+                    </svg>
+                </div>
+                <span
+                    class="text-[10px] font-black text-emerald-500 bg-emerald-50 px-2 py-1 rounded-lg uppercase tracking-widest">Actifs</span>
+            </div>
+            <p class="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">Transporteurs partenaires
+            </p>
+            <h3 class="text-4xl font-black text-slate-900 leading-none">{{ stats.activeCarriers }}</h3>
+            <div class="mt-4 pt-4 border-t border-slate-50 flex items-center text-xs text-slate-500">
+                Couvrent 100% des régions
+            </div>
+        </div>
+
+        <!-- Stock Alert Card -->
+        <div class="stat-card group hover:scale-[1.02] transition-transform duration-500">
+            <div class="flex justify-between items-start mb-6">
+                <div class="stat-icon danger shadow-xl shadow-rose-500/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </div>
+                <span
+                    class="text-[10px] font-black text-rose-500 bg-rose-50 px-2 py-1 rounded-lg uppercase tracking-widest">Critique</span>
+            </div>
+            <p class="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">Alertes de stock</p>
+            <h3 class="text-4xl font-black text-slate-900 leading-none">{{ stats.lowStockItems }}</h3>
+            <div class="mt-4 pt-4 border-t border-slate-50 flex items-center text-xs text-slate-500">
+                Action immédiate requise
+            </div>
+        </div>
+
+        <!-- Suppliers Card -->
+        <div class="stat-card group hover:scale-[1.02] transition-transform duration-500">
+            <div class="flex justify-between items-start mb-6">
+                <div class="stat-icon warning shadow-xl shadow-amber-500/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </div>
+            </div>
+            <p class="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">Dossiers fournisseurs</p>
+            <h3 class="text-4xl font-black text-slate-900 leading-none">{{ stats.totalSuppliers }}</h3>
+            <div class="mt-4 pt-4 border-t border-slate-50 flex items-center text-xs text-slate-500">
+                Gérer les approvisionnements
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Grid: Recent Activity & Quick Actions -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 pb-10">
+        <!-- Activity Feed -->
+        <div class="lg:col-span-2 card">
+            <div class="card-header flex items-center justify-between p-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-1.5 h-6 bg-primary-600 rounded-full"></div>
+                    <h2 class="text-xl font-black text-slate-900 tracking-tight uppercase">Flux d'activités récentes
+                    </h2>
+                </div>
+            </div>
+            <div class="p-6 space-y-6">
+                <div *ngFor="let activity of recentActivities" class="flex gap-4 group">
+                    <div class="relative">
+                        <div class="w-2 h-full bg-slate-100 absolute left-4 -z-10"></div>
+                        <div
+                            class="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center text-primary-600 group-hover:bg-primary-600 group-hover:text-white transition-all">
+                            <svg *ngIf="activity.type === 'order'" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
+                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                            </svg>
+                            <svg *ngIf="activity.type === 'carrier'" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
+                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h8a1 1 0 001-1z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 8h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-6V8z" />
+                            </svg>
+                            <svg *ngIf="activity.type === 'stock'" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
+                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex-1 pt-1">
+                        <p class="text-sm font-bold text-slate-800 tracking-tight">{{ activity.message }}</p>
+                        <p class="text-[10px] font-black text-slate-400 mt-1 uppercase tracking-widest">{{ activity.time
+                            }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions Sidebar -->
+        <div class="space-y-6">
+            <h2 class="text-[10px] font-black text-slate-500 uppercase tracking-widest px-2">Actions Stratégiques</h2>
+
+            <a routerLink="/manager/sales-orders" class="block group">
+                <div
+                    class="card p-6 bg-gradient-to-br from-primary-600 to-indigo-700 hover:shadow-2xl hover:shadow-primary-500/30 transition-all border-none overflow-hidden relative">
+                    <div class="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-110 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-32 w-32 " fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="relative z-10 text-white">
+                        <h4 class="text-lg font-black tracking-tight leading-none mb-2">Valider Commandes</h4>
+                        <p class="text-xs text-indigo-100 font-medium">Approuvez les ventes et assignez des
+                            transporteurs en un clic.</p>
+                    </div>
+                </div>
+            </a>
+
+            <a routerLink="/manager/carriers" class="block group">
+                <div
+                    class="card p-6 bg-white hover:bg-slate-900 group-hover:border-slate-800 transition-all cursor-pointer">
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-white/10 group-hover:text-primary-400 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4
+                                class="text-sm font-black text-slate-900 group-hover:text-white leading-none mb-1 uppercase tracking-tight">
+                                Nouveau Partenaire</h4>
+                            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Transporteur</p>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a routerLink="/manager/suppliers" class="block group">
+                <div
+                    class="card p-6 bg-white hover:bg-slate-900 group-hover:border-slate-800 transition-all cursor-pointer">
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-white/10 group-hover:text-amber-400 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4
+                                class="text-sm font-black text-slate-900 group-hover:text-white leading-none mb-1 uppercase tracking-tight">
+                                Purchase Order</h4>
+                            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Approvisionnement
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>

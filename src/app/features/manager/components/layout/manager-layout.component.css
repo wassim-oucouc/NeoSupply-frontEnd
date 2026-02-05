@@ -1,0 +1,11 @@
+.nav-link {
+    @apply flex items-center space-x-3 px-4 py-3 text-sm font-medium text-slate-700 rounded-lg transition-all duration-200 hover:bg-purple-50 hover:text-purple-700;
+}
+
+.nav-link.active {
+    @apply bg-purple-100 text-purple-700 shadow-sm;
+}
+
+.nav-link svg {
+    @apply flex-shrink-0;
+}
