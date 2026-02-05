@@ -27,7 +27,6 @@ import { WarehouseFormComponent } from './features/admin/components/warehouses/w
 import { DashboardInventoryComponent } from './features/admin/pages/dashboard-inventory/dashboard-inventory.component';
 import { InventoryFormComponent } from './features/admin/components/inventories/inventory-form/inventory-form.component';
 
-// Client imports
 import { ClientLayoutComponent } from './features/client/components/layout/client-layout/client-layout.component';
 import { ClientDashboardHomeComponent } from './features/client/pages/dashboard-home/client-dashboard-home.component';
 import { MyOrdersComponent } from './features/client/pages/my-orders/my-orders.component';
